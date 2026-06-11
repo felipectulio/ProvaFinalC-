@@ -1,24 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Login from "./pages/Login";
+import Clientes from "./pages/Clientes";
+import Produtos from "./pages/Produtos"; // Importação da nova página de Produtos
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        {/* Rota da tela de Login (Página inicial) */}
+        <Route path="/" element={<Login />} />
+
+        {/* Rota da tela de Gerenciamento de Clientes */}
+        <Route path="/clientes" element={<Clientes />} />
+
+        {/* Rota adicionada para a Atividade 21: Manutenção de Produtos */}
+        <Route path="/produtos" element={<Produtos />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
